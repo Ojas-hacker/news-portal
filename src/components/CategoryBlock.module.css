@@ -1,0 +1,131 @@
+.block {
+  margin-bottom: 3rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--foreground);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.featuredGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.featuredItem {
+  text-decoration: none;
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.featuredImageContainer {
+  position: relative;
+  width: 100%;
+  padding-bottom: 66%; /* 3:2 Aspect Ratio */
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.featuredImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.featuredItem:hover .featuredImage {
+  transform: scale(1.05);
+}
+
+.featuredItem:hover .featuredTitle {
+  color: var(--primary);
+}
+
+.featuredTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.author {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.compactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.compactItem {
+  display: flex;
+  gap: 1rem;
+  text-decoration: none;
+  color: var(--foreground);
+  align-items: flex-start;
+}
+
+.compactItem:hover .compactTitle {
+  color: var(--primary);
+}
+
+.compactImage {
+  width: 100px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.compactContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.compactTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+}
+
+@media (max-width: 640px) {
+  .featuredGrid, .compactGrid {
+    grid-template-columns: 1fr;
+  }
+}
